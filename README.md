@@ -57,8 +57,7 @@ winget install --exact Genymobile.scrcpy
 ### 2. Download this add-on
 
 1. **[Download scrcpy taskbar (ZIP)](https://github.com/AlonResearch/scrcpy-taskbar/archive/refs/heads/main.zip)**
-2. Right-click the ZIP and choose **Properties**. If you see **Unblock**, tick it and click **OK**. This tells Windows you trust the download.
-3. Right-click the ZIP again, choose **Extract All**, and put it in a folder you'll keep. The buttons need this folder to stay where it is.
+2. Right-click the ZIP, choose **Extract All**, and put it in a folder you'll keep. The buttons need this folder to stay where it is.
 
 ### 3. Turn on Wireless debugging
 
@@ -160,6 +159,7 @@ Audcpy:  scrcpy --serial <your phone> --no-video --no-control
 | **You're using guest, hotel or public Wi-Fi** | Use your PC's hotspot or a USB cable. Run Setup over Wi-Fi once before using USB. |
 | **You're asked to pair again** | Follow the steps on your PC. The phone no longer recognizes this PC, for example because its access was removed. |
 | **There's no sound** | Play something on your phone, then check your PC's volume and selected speakers. On Android 11, unlock the phone before you click. |
+| **Windows warns about or blocks the add-on** | First, make sure you downloaded it from this page. If Windows shows a warning, choose **Run**, or **More info > Run anyway**. If it's still blocked, delete the extracted folder. Right-click the ZIP, choose **Properties**, tick **Unblock**, click **OK**, then extract it again. |
 | **Nothing happens when you click** | Look for a message behind your other windows. If you moved the add-on's folder, run `Setup.cmd` again and re-pin the buttons. |
 
 Still stuck? [Report a problem](https://github.com/AlonResearch/scrcpy-taskbar/issues) with your phone model, Android version and the message you see. **Never post a pairing code.** Hide serial numbers and IP addresses in screenshots and logs.
@@ -187,7 +187,7 @@ Wireless debugging gives a paired PC a lot of control over your phone, so:
 
 ## Update or remove
 
-**Update the add-on:** download the ZIP again, unblock it, and replace the files in the same folder. Your phone stays set up.
+**Update the add-on:** download the ZIP again, extract it, and replace the files in the same folder. Your phone stays set up.
 
 **Update scrcpy:** download the new ZIP and extract it over your current scrcpy files. If you installed it with the command, run `winget upgrade --exact Genymobile.scrcpy` instead.
 
