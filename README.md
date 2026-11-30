@@ -1,13 +1,15 @@
 # scrcpy taskbar
 
-**See your Android phone's screen or hear its audio on your Windows PC, with one click and no cable.**
+**One click to see your Android phone on your PC. One click to hear it. No cable needed.**
+
+![Animation: clicking the green Scrcpy button on the Windows taskbar opens the phone's screen on the PC. After that window is closed, clicking the purple Audcpy button plays the phone's audio on the PC, and clicking it again stops it.](assets/demo.gif)
 
 This add-on puts two buttons on your Windows taskbar. Each one finds your phone, connects to it if needed, and starts [scrcpy](https://github.com/Genymobile/scrcpy) with ready-to-use settings. scrcpy is a free app that streams your phone to your PC.
 
 | Button | What you get | Click it again |
 | --- | --- | --- |
-| **Scrcpy** | Your phone's screen and audio, controlled with your mouse and keyboard | Brings the window to the front |
-| **Audcpy** | Your phone's audio only | Stops the audio |
+| <img src="assets/scrcpy.png" width="32" height="32" alt=""> **Scrcpy** | Your phone's screen and audio, controlled with your mouse and keyboard | Brings the window to the front |
+| <img src="assets/audcpy.png" width="32" height="32" alt=""> **Audcpy** | Your phone's audio only | Stops the audio |
 
 **Scrcpy already includes audio**, so use one button at a time. If something needs your attention, a message tells you what to check.
 

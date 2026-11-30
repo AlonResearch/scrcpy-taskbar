@@ -68,6 +68,11 @@ try {
     $me = Get-Process -Id $PID
     @{ id = $PID; start = "$($me.StartTime.Ticks)" } | ConvertTo-Json | Set-Content (Join-Path $StateDir 'session-audio.json')
     Check 'never treats another program as its scrcpy session' (-not (Get-Session 'audio'))
+
+    $ShortcutDir = Join-Path $StateDir 'shortcuts'
+    New-Shortcuts
+    $icons = Get-ChildItem $ShortcutDir -Filter *.lnk | ForEach-Object { $Shell.CreateShortcut($_.FullName).IconLocation -replace ',0$', '' }
+    Check 'both buttons use an included icon' (@($icons | Where-Object { $_ -like '*.ico' -and (Test-Path $_) }).Count -eq 2)
 } finally {
     Remove-Item $env:SCRCPY_TASKBAR_HOME -Recurse -Force -ErrorAction SilentlyContinue
 }

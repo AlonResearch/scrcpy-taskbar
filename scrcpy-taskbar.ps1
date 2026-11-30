@@ -277,11 +277,11 @@ function Invoke-Pairing {
 # ---------- first-time setup ----------
 function New-Shortcuts {
     New-Item -ItemType Directory -Force $ShortcutDir | Out-Null
-    foreach ($b in @(@('Scrcpy', 'screen', "$Scrcpy,0"), @('Audcpy', 'audio', "$env:SystemRoot\System32\SHELL32.dll,168"))) {
+    foreach ($b in @(@('Scrcpy', 'screen'), @('Audcpy', 'audio'))) {
         $l = $Shell.CreateShortcut((Join-Path $ShortcutDir "$($b[0]).lnk"))
         $l.TargetPath = "$env:SystemRoot\System32\wscript.exe"
         $l.Arguments = "`"$(Join-Path $Here 'launch.vbs')`" $($b[1])"
-        $l.WorkingDirectory = $Here; $l.IconLocation = $b[2]
+        $l.WorkingDirectory = $Here; $l.IconLocation = "$(Join-Path $Here "assets\$($b[0].ToLower()).ico"),0"
         $l.Save()
     }
 }
